@@ -17,7 +17,7 @@ export type ActiveSession = {
   pausedAt: string | null;
   pausedMs: number;
 };
-type CatalogSpot = { id: string; name: string; city: string; country: string };
+type CatalogSpot = { id: string; name: string; city: string; country: string; image: string | null };
 type PersonalStats = { total: number; hours: number; average: number; reports: number };
 
 function useApiState() {
@@ -64,21 +64,24 @@ function useApiState() {
     return () => window.removeEventListener("surftrack:expired", expire);
   }, [cache]);
   const refresh = () => cache.invalidateQueries({ queryKey: ["personal"] });
-  const spots = (catalog.data ?? []).map((spot) => ({
-    ...(demoSpots.find((item) => item.id === spot.id) ?? {
-      image: images.coast,
-      wave: "—",
-      wind: null,
-      period: null,
-      quality: null,
-      type: "Not available",
-      x: -100,
-      y: -100,
-    }),
-    ...spot,
-    region: spot.city,
-    observations: 0,
-  }));
+  const spots = (catalog.data ?? []).map((spot) => {
+    const demo = demoSpots.find((item) => item.id === spot.id);
+    return {
+      ...(demo ?? {
+        wave: "—",
+        wind: null,
+        period: null,
+        quality: null,
+        type: "Not available",
+        x: -100,
+        y: -100,
+      }),
+      ...spot,
+      image: spot.image?.trim() || demo?.image || images.coast,
+      region: spot.city,
+      observations: 0,
+    };
+  });
   return {
     account,
     spots,

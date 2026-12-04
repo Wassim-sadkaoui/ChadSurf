@@ -34,8 +34,8 @@ export function HomePage() {
             Protect the ocean.
           </h1>
           <p className="hero-description">
-            Find your next wave. Make every session count.
-            <br />A deeper connection to the ocean starts here.
+            Find your next wave. Make every session count. A deeper connection to the ocean starts
+            here.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Button asChild variant="hero" size="lg">
@@ -51,7 +51,7 @@ export function HomePage() {
               </Link>
             </Button>
           </div>
-          <div className="mt-9 flex items-center gap-3 text-xs">
+          <div className="hero-tagline mt-9 flex items-center gap-3 text-xs">
             <div className="flex items-center -space-x-2">
               <span className="flex size-8 items-center justify-center rounded-full border-2 border-hero-foreground bg-ocean text-[9px]">
                 JM

@@ -6,15 +6,13 @@ See the [ChadSurf setup guide](../README.md) for starting the backend, creating 
 
 ## Development
 
-Use Node.js 26 or newer and Bun:
+Use Node.js 26 or newer. From this directory:
 
 ```sh
-bun install --frozen-lockfile
-bun run dev
-bun run test
-bun run lint
-bunx --no-install tsc --noEmit
-bun run build
+npm ci
+npm run dev
 ```
 
-The Nitro development server uses port 5173 and proxies `/api` to port 3001. The artwork, example forecasts, and illustrative coastal maps are not live data.
+Open http://localhost:5173. Nitro proxies `/api` to port 3001, so start the backend separately. You can skip `npm ci` if dependencies are already installed and unchanged. On Windows PowerShell, use `npm.cmd` if running `npm` is blocked.
+
+For frontend checks, run `npm test`, `npm run lint`, `npm exec -- tsc --noEmit`, and `npm run build`. The artwork, example forecasts, and illustrative coastal maps are not live data.
