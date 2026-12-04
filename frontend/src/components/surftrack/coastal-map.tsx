@@ -66,7 +66,7 @@ export function CoastalMap({
               onClick={() => setSelected(s.id)}
             >
               <MapPin className="size-3" />
-              {pollution ? `${s.observations} obs.` : `${s.wave}m`}
+              {pollution ? `${s.observations} obs.` : s.name}
             </Button>
           </div>
         ))}

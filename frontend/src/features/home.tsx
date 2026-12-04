@@ -124,7 +124,7 @@ export function HomePage() {
           ))}
         </div>
         <p className="mt-5 text-[10px] text-muted-foreground">
-          Illustrative photography and simulated conditions · Not a live marine forecast
+          Illustrative photography · Coastal forecasts from Open-Meteo
         </p>
       </section>
       <section className="impact-band">

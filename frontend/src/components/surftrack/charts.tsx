@@ -13,14 +13,19 @@ import {
   Cell,
   Legend,
 } from "recharts";
-import type { ForecastPoint } from "@/types/surftrack";
+type ForecastPoint = {
+  time: string;
+  wave: number | null;
+  swell: number | null;
+  tide: number | null;
+};
 const axis = { fontSize: 11, fill: "var(--muted-foreground)" };
 export function ForecastChart({ data, tide = false }: { data: ForecastPoint[]; tide?: boolean }) {
   return (
     <div
       className="chart-frame"
       role="img"
-      aria-label={tide ? "Tide height chart in metres" : "Wave and swell height chart in metres"}
+      aria-label={tide ? "Sea level chart in metres" : "Wave and swell height chart in metres"}
     >
       <ResponsiveContainer width="100%" height="100%">
         <AreaChart data={data} margin={{ top: 10, right: 10, left: -25, bottom: 0 }}>
@@ -45,7 +50,7 @@ export function ForecastChart({ data, tide = false }: { data: ForecastPoint[]; t
             isAnimationActive={false}
             type="monotone"
             dataKey={tide ? "tide" : "wave"}
-            name={tide ? "Tide (m)" : "Wave (m)"}
+            name={tide ? "Sea level (m)" : "Wave (m)"}
             stroke="var(--primary)"
             fill={`url(#${tide ? "tide-fill" : "wave-fill"})`}
             strokeWidth={2.5}

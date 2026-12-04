@@ -6,7 +6,7 @@ export const Route = createFileRoute("/spots/$spotId")({
   head: ({ params }) =>
     pageHead(
       `${demoService.getSpot(params.spotId)?.name ?? "Surf spot"} forecast`,
-      "Simulated marine forecasts, tides, surf conditions and community coastal observations.",
+      "Open-Meteo marine forecasts, sea levels, surf conditions and community coastal observations.",
     ),
   component: SpotRoute,
 });

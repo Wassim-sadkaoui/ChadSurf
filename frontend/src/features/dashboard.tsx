@@ -1,10 +1,10 @@
+import { SeaForecast } from "@/components/surftrack/sea-forecast";
 import { Link } from "@tanstack/react-router";
-import { Play, Waves, Wind, Navigation, ArrowRight, Sun, Leaf } from "lucide-react";
+import { Play, ArrowRight, Leaf } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useSurfTrack } from "@/hooks/use-surftrack";
-import { images, hourlyForecast } from "@/mock-data/surftrack";
+import { images } from "@/mock-data/surftrack";
 import { PageHeader, StatGrid } from "@/components/surftrack/page-header";
-import { ForecastChart } from "@/components/surftrack/charts";
 import { SpotCard } from "@/components/surftrack/spot-card";
 import { SessionList } from "@/components/surftrack/session-list";
 import { SafetyNote } from "@/components/surftrack/states";
@@ -30,34 +30,8 @@ export function DashboardPage() {
         <section className="forecast-banner">
           <img src={images.coast} alt="Clean ocean waves" />
           <div>
-            <div className="flex items-center justify-between">
-              <span className="eyebrow">
-                <Sun className="size-4" />
-                ILLUSTRATIVE FORECAST
-              </span>
-              <span className="text-xs">16°C · Partly sunny</span>
-            </div>
-            <h2 className="mt-7 text-3xl font-bold">La Gravière is looking good.</h2>
-            <p className="mt-2 text-sm text-hero-foreground/80">
-              Hossegor, France · Best window 08:00–12:00
-            </p>
-            <div className="mt-6 flex flex-wrap gap-7">
-              <div>
-                <Waves className="mb-2 size-5" />
-                <strong className="text-xl">1.5–2.0 m</strong>
-                <p className="mt-1 text-xs text-hero-foreground/80">Swell · 12s period</p>
-              </div>
-              <div>
-                <Wind className="mb-2 size-5" />
-                <strong className="text-xl">8 km/h</strong>
-                <p className="mt-1 text-xs text-hero-foreground/80">NE · Offshore</p>
-              </div>
-              <div>
-                <Navigation className="mb-2 size-5" />
-                <strong className="text-xl">2.8 m</strong>
-                <p className="mt-1 text-xs text-hero-foreground/80">Rising tide · High 12:10</p>
-              </div>
-            </div>
+            <h2 className="text-3xl font-bold">La Gravière</h2>
+            <p>Hossegor, France</p>
             <Link
               to="/spots/$spotId"
               params={{ spotId: "la-graviere" }}
@@ -68,17 +42,7 @@ export function DashboardPage() {
             </Link>
           </div>
         </section>
-        <section className="pt-3">
-          <div className="flex items-center justify-between">
-            <h2 className="panel-title">Example swell</h2>
-            <span className="condition-pill">EXCELLENT</span>
-          </div>
-          <ForecastChart data={hourlyForecast} />
-          <div className="flex items-center justify-center gap-5 text-[11px]">
-            <span className="text-primary">— Wave height</span>
-            <span className="text-muted-foreground">-- Swell height</span>
-          </div>
-        </section>
+        <SeaForecast spot="la-graviere" charts />
       </div>
       <StatGrid
         stats={[
@@ -108,7 +72,7 @@ export function DashboardPage() {
         <div className="section-heading">
           <div>
             <h2>Your next great session.</h2>
-            <p>Good conditions along your favorite coastline.</p>
+            <p>Forecasts along your favorite coastline.</p>
           </div>
           <Link to="/explore" className="flex items-center gap-2 text-sm text-primary">
             All spots

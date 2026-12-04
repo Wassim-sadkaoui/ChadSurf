@@ -1,16 +1,13 @@
-import { useState } from "react";
+import { SeaForecast } from "@/components/surftrack/sea-forecast";
 import { toast } from "sonner";
 import { Link } from "@tanstack/react-router";
-import { Play, Heart, MapPin, ArrowLeft, Leaf, Wind } from "lucide-react";
+import { Play, Heart, MapPin, ArrowLeft, Leaf, Radio } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { PageHeader, StatGrid } from "@/components/surftrack/page-header";
-import { ForecastChart } from "@/components/surftrack/charts";
+import { PageHeader } from "@/components/surftrack/page-header";
 import { CoastalMap } from "@/components/surftrack/coastal-map";
 import { SafetyNote, EmptyState } from "@/components/surftrack/states";
-import { demoService } from "@/services/demo-service";
 import { useSurfTrack } from "@/hooks/use-surftrack";
 export function SpotDetailPage({ spotId }: { spotId: string }) {
-  const [period, setPeriod] = useState<"hourly" | "weekly">("hourly");
   const { favorites, toggleFavorite, spots, account, sessions } = useSurfTrack();
   const spot = spots.find((item) => item.id === spotId);
   if (!spot)
@@ -40,6 +37,12 @@ export function SpotDetailPage({ spotId }: { spotId: string }) {
         title={spot.name}
         description={`${spot.type} · Atlantic coast · A little saltwater, a new perspective.`}
       >
+        <Button variant="outline" asChild>
+          <Link to="/buoys" search={{ spot: spot.id }}>
+            <Radio />
+            Buoy monitor
+          </Link>
+        </Button>
         <Button
           variant="outline"
           size="icon"
@@ -63,66 +66,8 @@ export function SpotDetailPage({ spotId }: { spotId: string }) {
         alt={`Coastal surf at ${spot.name}, illustrative photography`}
         className="spot-cover"
       />
-      {spot.quality && (
-        <>
-          <p className="mt-4 text-sm text-muted-foreground">
-            Illustrative conditions · Not a live forecast
-          </p>
-          <StatGrid
-            stats={[
-              {
-                label: "Wave height",
-                value: `${spot.wave} m`,
-                detail: `${spot.quality} surfing conditions`,
-              },
-              { label: "Swell period", value: `${spot.period} s`, detail: "WNW · 285°" },
-              { label: "Wind", value: `${spot.wind} km/h`, detail: "NE · Offshore" },
-              { label: "Tide", value: "2.8 m", detail: "Rising · High tide at 12:10" },
-            ]}
-          />
-        </>
-      )}
-      <div className="two-col">
-        {spot.quality ? (
-          <section>
-            <div className="flex items-center justify-between gap-3">
-              <h2 className="panel-title mb-0">The forecast, at a glance.</h2>
-              <div className="segmented">
-                <Button
-                  variant="ghost"
-                  size="sm"
-                  data-active={period === "hourly"}
-                  onClick={() => setPeriod("hourly")}
-                >
-                  Hourly
-                </Button>
-                <Button
-                  variant="ghost"
-                  size="sm"
-                  data-active={period === "weekly"}
-                  onClick={() => setPeriod("weekly")}
-                >
-                  7 days
-                </Button>
-              </div>
-            </div>
-            <div className="mt-6">
-              <ForecastChart data={demoService.getForecast(period)} />
-            </div>
-            <p className="mt-3 flex items-center gap-5 text-[11px]">
-              <span className="text-primary">— Wave height (m)</span>
-              <span className="text-muted-foreground">-- Swell height (m)</span>
-              <span className="ml-auto flex items-center gap-1 text-muted-foreground">
-                <Wind className="size-3" />
-                Simulated forecast
-              </span>
-            </p>
-            <h2 className="panel-title mt-9">Tide rhythm</h2>
-            <ForecastChart data={demoService.getForecast("hourly")} tide />
-          </section>
-        ) : (
-          <p className="mt-5">Forecast data is unavailable for this location.</p>
-        )}
+      <SeaForecast spot={spotId} charts />
+      <div>
         <section>
           <h2 className="panel-title flex items-center gap-2">
             <MapPin className="size-4 text-primary" />

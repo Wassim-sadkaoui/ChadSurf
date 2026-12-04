@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AdminRouteImport } from './routes/admin'
+import { Route as BuoysRouteImport } from './routes/buoys'
 import { Route as DashboardRouteImport } from './routes/dashboard'
 import { Route as ExploreRouteImport } from './routes/explore'
 import { Route as HistoryRouteImport } from './routes/history'
@@ -28,6 +29,11 @@ const IndexRoute = IndexRouteImport.update({
 const AdminRoute = AdminRouteImport.update({
   id: '/admin',
   path: '/admin',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BuoysRoute = BuoysRouteImport.update({
+  id: '/buoys',
+  path: '/buoys',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DashboardRoute = DashboardRouteImport.update({
@@ -74,6 +80,7 @@ const SpotsSpotIdRoute = SpotsSpotIdRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/admin': typeof AdminRoute
+  '/buoys': typeof BuoysRoute
   '/dashboard': typeof DashboardRoute
   '/explore': typeof ExploreRoute
   '/history': typeof HistoryRoute
@@ -86,6 +93,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/admin': typeof AdminRoute
+  '/buoys': typeof BuoysRoute
   '/dashboard': typeof DashboardRoute
   '/explore': typeof ExploreRoute
   '/history': typeof HistoryRoute
@@ -99,6 +107,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/admin': typeof AdminRoute
+  '/buoys': typeof BuoysRoute
   '/dashboard': typeof DashboardRoute
   '/explore': typeof ExploreRoute
   '/history': typeof HistoryRoute
@@ -113,6 +122,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/admin'
+    | '/buoys'
     | '/dashboard'
     | '/explore'
     | '/history'
@@ -125,6 +135,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/admin'
+    | '/buoys'
     | '/dashboard'
     | '/explore'
     | '/history'
@@ -137,6 +148,7 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/admin'
+    | '/buoys'
     | '/dashboard'
     | '/explore'
     | '/history'
@@ -150,6 +162,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AdminRoute: typeof AdminRoute
+  BuoysRoute: typeof BuoysRoute
   DashboardRoute: typeof DashboardRoute
   ExploreRoute: typeof ExploreRoute
   HistoryRoute: typeof HistoryRoute
@@ -174,6 +187,13 @@ declare module '@tanstack/react-router' {
       path: '/admin'
       fullPath: '/admin'
       preLoaderRoute: typeof AdminRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/buoys': {
+      id: '/buoys'
+      path: '/buoys'
+      fullPath: '/buoys'
+      preLoaderRoute: typeof BuoysRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/dashboard': {
@@ -238,6 +258,7 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AdminRoute: AdminRoute,
+  BuoysRoute: BuoysRoute,
   DashboardRoute: DashboardRoute,
   ExploreRoute: ExploreRoute,
   HistoryRoute: HistoryRoute,

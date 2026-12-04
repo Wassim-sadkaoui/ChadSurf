@@ -5,7 +5,7 @@ export const Route = createFileRoute("/dashboard")({
   head: () =>
     pageHead(
       "Your surf dashboard",
-      "Prepare your next session with simulated coastal conditions and your surfing activity.",
+      "Prepare your next session with Open-Meteo coastal forecasts and your surfing activity.",
     ),
   component: DashboardPage,
 });

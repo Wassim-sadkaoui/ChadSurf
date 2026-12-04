@@ -1,3 +1,4 @@
+import { useSeaForecast, withUnit } from "@/hooks/use-sea-forecast";
 import { Link } from "@tanstack/react-router";
 import { toast } from "sonner";
 import { Heart, Waves, Wind, ArrowUpRight } from "lucide-react";
@@ -6,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { useSurfTrack } from "@/hooks/use-surftrack";
 export function SpotCard({ spot }: { spot: SurfSpot }) {
   const { favorites, toggleFavorite, account } = useSurfTrack();
+  const { query, current } = useSeaForecast(spot.id);
   const favorite = favorites.includes(spot.id);
   return (
     <article className="spot-card">
@@ -15,7 +17,11 @@ export function SpotCard({ spot }: { spot: SurfSpot }) {
         </Link>
         <span className="condition-pill">
           <span className="size-1 rounded-full bg-primary" />
-          {spot.quality ? `DEMO · ${spot.quality.toUpperCase()}` : "FORECAST UNAVAILABLE"}
+          {query.isPending
+            ? "Loading forecast…"
+            : current
+              ? "Open-Meteo forecast"
+              : "Forecast unavailable"}
         </span>
         {account && (
           <Button
@@ -45,15 +51,15 @@ export function SpotCard({ spot }: { spot: SurfSpot }) {
           <ArrowUpRight className="size-5 text-muted-foreground" />
         </Link>
       </div>
-      {spot.quality && (
+      {current && (
         <div className="spot-metrics">
           <span>
             <Waves />
-            {spot.wave} m
+            {withUnit(current.wave_height, "m")}
           </span>
           <span>
             <Wind />
-            {spot.wind} km/h
+            {withUnit(current.wind_speed_10m, "km/h")}
           </span>
         </div>
       )}

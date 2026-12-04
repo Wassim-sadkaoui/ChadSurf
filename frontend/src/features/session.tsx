@@ -1,3 +1,4 @@
+import { useSeaForecast, withUnit } from "@/hooks/use-sea-forecast";
 import { useState, useEffect } from "react";
 import { Link } from "@tanstack/react-router";
 import { Play, Pause, Square, MapPin, Leaf, Clock, Waves } from "lucide-react";
@@ -18,6 +19,7 @@ export function SessionPage({ spotId }: { spotId: string }) {
   const state = finished ? "finished" : active ? (active.pausedAt ? "paused" : "running") : "ready";
   const spot =
     spots.find((item) => item.id === (finished?.spotId ?? active?.spotId ?? selected)) ?? spots[0];
+  const { current } = useSeaForecast(spot?.id);
   const seconds = finished?.duration ?? elapsed;
   useEffect(() => {
     if (!active) return;
@@ -168,7 +170,7 @@ export function SessionPage({ spotId }: { spotId: string }) {
           <div className="mt-10 flex justify-center gap-8 border-y border-border py-5 text-xs">
             <span className="flex items-center gap-2">
               <Waves className="size-4 text-primary" />
-              {spot.quality ? `Simulated waves: ${spot.wave} m` : "Forecast unavailable"}
+              Wave forecast: {withUnit(current?.wave_height, "m")}
             </span>
             <span className="flex items-center gap-2">
               <Leaf className="size-4 text-primary" />

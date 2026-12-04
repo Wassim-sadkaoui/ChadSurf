@@ -21,6 +21,7 @@ The API uses opaque, hashed-at-rest tokens in an HttpOnly SameSite=Lax cookie. P
 | GET /health | Readiness probe |
 | GET /spots | Catalog; filters `q`, `city`, `country`; `limit` 1–100 and `offset` ≥0 |
 | GET /spots/:id | Catalog row with metadata, provenance and nullable coordinates |
+| GET /iot/spots/:id/conditions | Hourly Open-Meteo model forecasts from the PostgreSQL cache; refreshes on demand. Times are UTC. |
 | GET /spots/:id/conditions | Weather, marine and official water-quality provider values (currently null) |
 | GET /favorites | List of signed-in user's favorited spot IDs |
 | POST, DELETE /favorites/:spotId | Idempotent add or remove |

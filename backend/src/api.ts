@@ -24,6 +24,7 @@ import { readReport, writeReport } from "./reports.ts";
 import { csv, research } from "./research.ts";
 import { unavailable } from "./providers.ts";
 import { ApiError, boolean, choice, object, string } from "./validation.ts";
+import { forwardBuoyRequest } from "./buoys.ts";
 
 async function body(req: IncomingMessage) {
   if (req.headers["content-type"]?.split(";")[0] !== "application/json")
@@ -80,11 +81,11 @@ function spotList(db: Database, q: URLSearchParams) {
 
 export function createApi(db: Pool, origin: string) {
   const attempts = new Map<string, { count: number; until: number }>();
-  function throttle(req: IncomingMessage) {
+  function throttle(req: IncomingMessage, area = "auth") {
     const stamp = Date.now();
     for (const [ip, entry] of attempts)
       if (entry.until <= stamp) attempts.delete(ip);
-    const key = req.socket.remoteAddress ?? "localhost";
+    const key = `${area}:${req.socket.remoteAddress ?? "localhost"}`;
     const entry = attempts.get(key) ?? { count: 0, until: stamp + 60000 };
     if (++entry.count > 20)
       throw new ApiError(429, "Too many attempts. Try again in a minute.");
@@ -125,6 +126,10 @@ export function createApi(db: Pool, origin: string) {
       )
         throw new ApiError(403, "Write origin not allowed");
       const url = new URL(req.url ?? "/", "http://localhost");
+      if (url.pathname.startsWith("/api/iot/")) {
+        if (method === "POST") throttle(req, "iot");
+        return await forwardBuoyRequest(req, res, url, send);
+      }
       const [, api, area, id, action, ...extra] = url.pathname.split("/");
       if (api !== "api" || extra.length)
         throw new ApiError(404, "Endpoint not found");

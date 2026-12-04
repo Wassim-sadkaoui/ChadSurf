@@ -5,7 +5,7 @@ export const Route = createFileRoute("/explore")({
   head: () =>
     pageHead(
       "Explore the coastline",
-      "Discover surf spots on the Basque coast with demonstration forecasts and community observations.",
+      "Discover surf spots on the Basque coast with marine forecasts and community observations.",
     ),
   component: ExplorePage,
 });

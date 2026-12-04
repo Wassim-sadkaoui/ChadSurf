@@ -78,7 +78,7 @@ export function ExplorePage() {
           <strong>{filtered.length} spots</strong>
           <span className="text-muted-foreground"> along the coastline</span>
         </p>
-        <span className="text-muted-foreground">Illustrative forecasts</span>
+        <span className="text-muted-foreground">Open-Meteo forecasts</span>
       </div>
       {filtered.length ? (
         <div className={view === "map" ? "map-layout" : ""}>

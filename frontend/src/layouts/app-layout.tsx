@@ -9,6 +9,7 @@ import {
   ChartNoAxesCombined,
   UserRound,
   FlaskConical,
+  Radio,
   Menu,
   X,
 } from "lucide-react";
@@ -26,6 +27,7 @@ import { useSurfTrack } from "@/hooks/use-surftrack";
 const navigation = [
   { to: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
   { to: "/explore", label: "Explore spots", icon: MapPin },
+  { to: "/buoys", label: "Buoys", icon: Radio },
   { to: "/history", label: "My sessions", icon: Activity },
   { to: "/statistics", label: "My impact", icon: ChartNoAxesCombined },
 ] as const;
@@ -34,7 +36,11 @@ export function AppLayout({ children }: { children: ReactNode }) {
   const { profile, account, loading, error, retry, logout, catalog } = useSurfTrack();
   const [menu, setMenu] = useState(false);
   const admin = pathname === "/admin" && account?.role === "ADMIN";
-  const publicPage = pathname === "/" || pathname === "/explore" || pathname.startsWith("/spots/");
+  const publicPage =
+    pathname === "/" ||
+    pathname === "/explore" ||
+    pathname === "/buoys" ||
+    pathname.startsWith("/spots/");
   let content = children;
   if (!publicPage && loading)
     content = (
@@ -55,13 +61,13 @@ export function AppLayout({ children }: { children: ReactNode }) {
         Administrator access required.
       </p>
     );
-  else if (pathname !== "/" && catalog.isPending)
+  else if (pathname !== "/" && pathname !== "/buoys" && catalog.isPending)
     content = (
       <p className="container-wide page-content" role="status">
         Loading surf spots…
       </p>
     );
-  else if (pathname !== "/" && catalog.error)
+  else if (pathname !== "/" && pathname !== "/buoys" && catalog.error)
     content = (
       <div className="container-wide page-content" role="alert">
         {catalog.error.message} <Button onClick={() => void catalog.refetch()}>Retry</Button>
@@ -202,7 +208,12 @@ export function AppLayout({ children }: { children: ReactNode }) {
             <Link to="/admin" className="flex items-center gap-1 hover:text-primary">
               Surfrider research <ArrowUpRight className="size-3" />
             </Link>
-            <span className="text-[10px]">Forecasts are illustrative</span>
+            <a
+              className="text-[10px]"
+              href="https://open-meteo.com/en/docs/marine-weather-api#citation"
+            >
+              Forecasts: Open-Meteo &amp; model providers
+            </a>
           </div>
         </div>
       </footer>
